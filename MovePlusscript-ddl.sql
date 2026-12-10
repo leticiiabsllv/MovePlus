@@ -1,16 +1,15 @@
 -- ==========================================
--- PROJETO: APLICATIVO MovePlus
+-- PROJETO: APLICATIVO MOVEPLUS
 -- ARQUIVO: script-ddl.sql
 -- ==========================================
 
-CREATE DATABASE aplicativo_uber;
+CREATE DATABASE aplicativo_moveplus;
 
 USE aplicativo_moveplus;
 
 -- CENARIO 1: Cadastro das formas de pagamento
+
 CREATE TABLE formas_pagamento (
-   -- o auto_increment gera automaticamente valores numéricos sequenciais e únicos 
-    --para uma coluna sempre que um novo registro é inserido.
     id_forma INT PRIMARY KEY AUTO_INCREMENT,
     descricao VARCHAR(50) NOT NULL UNIQUE,
     tipo VARCHAR(30) NOT NULL,
@@ -65,6 +64,7 @@ CREATE TABLE veiculos (
     REFERENCES motoristas(id_motorista),
 
     CHECK (ano >= 2000)
+   -- verificar tabelas, validar dados ou rodar checagens pelo terminal
 );
 
 -- CENARIO 6: Registro das corridas
@@ -78,6 +78,7 @@ CREATE TABLE corridas (
     data_hora DATETIME NOT NULL,
     valor DECIMAL(10,2) NOT NULL,
     status VARCHAR(20) DEFAULT 'Solicitada',
+   -- Mostra um resumo rápido da conexão, versão, tempo ativo (uptime) e consultas lentas
 
     FOREIGN KEY (id_passageiro)
     REFERENCES passageiros(id_passageiro),
@@ -93,7 +94,12 @@ CREATE TABLE corridas (
 
     CHECK (valor >= 0),
 
-    CHECK (status IN ('Solicitada', 'Em andamento', 'Concluida', 'Cancelada'))
+    CHECK (status IN (
+        'Solicitada',
+        'Em andamento',
+        'Concluida',
+        'Cancelada'
+    ))
 );
 
 -- CENARIO 7: Registro dos pagamentos
@@ -114,7 +120,11 @@ CREATE TABLE pagamentos (
 
     CHECK (valor >= 0),
 
-    CHECK (status IN ('Aprovado', 'Pendente', 'Recusado'))
+    CHECK (status IN (
+        'Aprovado',
+        'Pendente',
+        'Recusado'
+    ))
 );
 
 -- CENARIO 8: Avaliacoes das corridas
@@ -136,8 +146,35 @@ CREATE TABLE avaliacoes (
 
     FOREIGN KEY (id_motorista)
     REFERENCES motoristas(id_motorista),
-    -- BETWEEN é um operador usado na cláusula WHERE para 
-    -- filtrar registros dentro de um intervalo inclusivo
+
     CHECK (nota BETWEEN 1 AND 5)
 );
 
+-- ==========================================
+-- ETAPA 1: ALTERACOES NAS TABELAS
+-- ==========================================
+
+-- Regra de negocio:
+-- O sistema precisa identificar se o telefone do passageiro
+-- ja foi validado. O valor inicial sera FALSE.
+
+ALTER TABLE passageiros
+ADD COLUMN telefone_validado BOOLEAN NOT NULL DEFAULT FALSE;
+
+--  Alter Table serve para alterar a estrutura de uma tabela já existente
+--Add Column serve para adicionar uma nova coluna a uma tabela existente no MySQL
+
+-- Regra de negocio:
+-- A corrida pode receber uma observacao operacional.
+-- Quando nao houver observacao, sera utilizado o texto padrao.
+
+ALTER TABLE corridas
+ADD COLUMN observacao_operacional VARCHAR(200)
+NOT NULL DEFAULT 'Sem observacoes';
+
+-- Alteracao do tamanho do campo status.
+-- O tamanho maior permite armazenar descricoes mais extensas
+-- sem alterar os valores ja utilizados.
+
+ALTER TABLE corridas
+MODIFY COLUMN status VARCHAR(30) DEFAULT 'Solicitada';
