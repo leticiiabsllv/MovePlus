@@ -21,5 +21,6 @@ Aplicativo usado para chamar um transporte visando a locomoção desejada.
 
 ## Diagrama Relacional
 
-<img width="831" height="597" alt="image" src="https://github.com/user-attachments/assets/bda12aa8-4a6a-4062-9f8f-471cd4bae570" />
+<img width="988" height="679" alt="image" src="https://github.com/user-attachments/assets/f702651f-99c0-44a5-9471-ccd08926bf83" />
+
 
