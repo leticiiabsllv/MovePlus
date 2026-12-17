@@ -16,6 +16,7 @@ Aplicativo usado para chamar um transporte visando a locomoção desejada.
 
 ## Diagrama de Entidade e Relacionamento (Draw)
 
+<img width="892" height="767" alt="Captura de tela 2026-12-17 094829" src="https://github.com/user-attachments/assets/1d68975f-28ec-41c7-8efd-b8f6c53b5ec8" />
 
 
 
