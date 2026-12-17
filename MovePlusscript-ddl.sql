@@ -13,7 +13,6 @@ CREATE TABLE formas_pagamento (
     id_forma INT PRIMARY KEY AUTO_INCREMENT,
     descricao VARCHAR(50) NOT NULL UNIQUE,
     tipo VARCHAR(30) NOT NULL,
-    ativo BOOLEAN DEFAULT TRUE,
     taxa DECIMAL(5,2) DEFAULT 0
 );
 
@@ -159,17 +158,14 @@ CREATE TABLE avaliacoes (
 -- ja foi validado. O valor inicial sera FALSE.
 
 ALTER TABLE passageiros
-ADD COLUMN telefone_validado BOOLEAN NOT NULL DEFAULT FALSE;
 
 --  Alter Table serve para alterar a estrutura de uma tabela já existente
---Add Column serve para adicionar uma nova coluna a uma tabela existente no MySQL
 
 -- Regra de negocio:
 -- A corrida pode receber uma observacao operacional.
 -- Quando nao houver observacao, sera utilizado o texto padrao.
 
 ALTER TABLE corridas
-ADD COLUMN observacao_operacional VARCHAR(200)
 NOT NULL DEFAULT 'Sem observacoes';
 
 -- Alteracao do tamanho do campo status.
